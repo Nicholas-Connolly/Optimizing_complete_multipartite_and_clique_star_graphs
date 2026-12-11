@@ -54,6 +54,13 @@ H. Sharma (2025), Data accompanying
 graph_state_optimization, Zenodo.
 https://doi.org/10.5281/zenodo.15534839
 
+The original benchmark data are licensed under the
+[Creative Commons Attribution 4.0 International
+(CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/).
+The relevant benchmark data have been extracted from
+the original dataset and combined with our own
+numerical results.
+
 ## Scope and reproducibility
 
 The resource counts use an idealized model with unconstrained connectivity and successful fusion operations. They are not hardware-specific physical resource estimates. The datasets support reanalysis of the recorded numerical results, but are not a complete record of the graph instances or simulation procedures. In particular, ER seeds are stored in scientific notation and may have lost integer precision; exact regeneration from these seeds is not guaranteed. Consult the manuscript and accompanying implementation for algorithm descriptions and experimental methodology.
