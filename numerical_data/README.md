@@ -30,6 +30,30 @@ One row per graph instance, identified by `p` and `graph_id`. `n` is the vertex 
 
 The prefixes `naive_`, `heur_`, `gsf_`, and `hybrid_` identify naive preparation, the triangle-based heuristic, generalized split-fuse, and generalized split-fuse combined with the heuristic. Suffixes `cz`, `fusions`, `2q`, and `depth` denote CZ count, fusion count, total two-qubit operation count, and estimated depth, respectively. Quotient statistics have the same column names as above. `runtime_seconds` and `qasst_seconds` are recorded computation times; they should not be interpreted as directly comparable runtimes for the Sharma algorithms.
 
+#### Attribution of benchmark data
+
+The graph instances and the simulated annealing (SA)
+and combined simulated annealing and integer linear
+programming (SA+ILP) benchmark results were obtained
+from the numerical dataset accompanying the work of
+Sharma et al. These data have been combined with our
+own numerical results to facilitate a direct comparison
+of the different optimization methods.
+
+**Original publication:**
+
+H. Sharma, K. Goodenough, J. Borregaard,
+F. Rozpędek, and J. Helsen,
+"Minimising the number of edges in LC-equivalent
+graph states," Quantum 10, 2001 (2026).
+https://doi.org/10.22331/q-2026-02-09-2001
+
+**Original numerical dataset:**
+
+H. Sharma (2025), Data accompanying
+graph_state_optimization, Zenodo.
+https://doi.org/10.5281/zenodo.15534839
+
 ## Scope and reproducibility
 
 The resource counts use an idealized model with unconstrained connectivity and successful fusion operations. They are not hardware-specific physical resource estimates. The datasets support reanalysis of the recorded numerical results, but are not a complete record of the graph instances or simulation procedures. In particular, ER seeds are stored in scientific notation and may have lost integer precision; exact regeneration from these seeds is not guaranteed. Consult the manuscript and accompanying implementation for algorithm descriptions and experimental methodology.
