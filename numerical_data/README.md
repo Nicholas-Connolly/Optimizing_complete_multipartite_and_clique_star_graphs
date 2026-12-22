@@ -18,7 +18,7 @@ Each row records one preparation method applied to one graph instance. `graph_fa
 
 `method` identifies naive preparation, the triangle-based LC heuristic, the analytical LC-optimal benchmark (CM only), split-fuse (CM and DH), generalized split-fuse (ER), or generalized split-fuse combined with the heuristic (ER).
 
-`two_qubit_operations` is the idealized operation count, counting each CZ and Type-II fusion as one operation; `estimated_depth` is the estimated circuit depth. The ER resource dataset additionally records `cz_gates` and `fusion_operations` separately. The DH dataset contains the corrected split-fuse depth estimates.
+`two_qubit_operations` is the idealized operation count, counting each CZ and Type-II fusion as one operation; `estimated_depth` is the estimated circuit depth. The ER resource dataset additionally records `cz_gates` and `fusion_operations` separately. The CM and DH datasets contain split-fuse depth estimates consistent with the exclusion of single-qubit operations from the numerical circuit depth comparisons.
 
 ## ER quotient structure
 
@@ -29,6 +29,8 @@ One row per graph instance. Join to the ER resource dataset on `n`, `edge_densit
 One row per graph instance, identified by `p` and `graph_id`. `n` is the vertex count; `connected` and `n_components` describe connectivity. Both connected and disconnected graphs are included. `original_edges`, `sa_edges`, and `sa_ilp_edges` give the original edge count and the simulated-annealing and simulated-annealing-plus-integer-linear-programming benchmark edge counts.
 
 The prefixes `naive_`, `heur_`, `gsf_`, and `hybrid_` identify naive preparation, the triangle-based heuristic, generalized split-fuse, and generalized split-fuse combined with the heuristic. Suffixes `cz`, `fusions`, `2q`, and `depth` denote CZ count, fusion count, total two-qubit operation count, and estimated depth, respectively. Quotient statistics have the same column names as above. `runtime_seconds` and `qasst_seconds` are recorded computation times; they should not be interpreted as directly comparable runtimes for the Sharma algorithms.
+
+The `sa_ilp_depth` column gives the estimated circuit depth obtained from the SA+ILP optimized graph representatives using Vizing's upper bound. Corresponding depth estimates for SA alone are unavailable because the optimized graph representatives are not provided in the original dataset.
 
 #### Attribution of benchmark data
 
